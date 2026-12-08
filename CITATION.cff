@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software using the metadata in this file."
+title: "Finite Difference Method: Boundary Value Problems and Heat Transfer"
+type: software
+version: 1.0.0
+authors:
+  - given-names: Linkai
+    family-names: Wang
+  - given-names: Chengzhu
+    family-names: Jin
+license: MIT

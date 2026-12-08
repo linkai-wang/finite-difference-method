@@ -1,0 +1,80 @@
+{
+  "textbook": {
+    "exact_ode_defect": 6.938893903907228e-16,
+    "exact_boundary_defect": 0.0
+  },
+  "convergence": [
+    {
+      "intervals": 10,
+      "h": 0.1,
+      "error": 4.54938647336256e-05,
+      "order": null,
+      "reduction": null,
+      "residual": 4.440892098500626e-16
+    },
+    {
+      "intervals": 20,
+      "h": 0.05,
+      "error": 1.1424407927229652e-05,
+      "order": 1.9935525985319051,
+      "reduction": 3.9821638918540945,
+      "residual": 6.661338147750939e-16
+    },
+    {
+      "intervals": 40,
+      "h": 0.025,
+      "error": 2.8593276475419316e-06,
+      "order": 1.9983715476334596,
+      "reduction": 3.995487518560817,
+      "residual": 6.661338147750939e-16
+    },
+    {
+      "intervals": 80,
+      "h": 0.0125,
+      "error": 7.15600596778998e-07,
+      "order": 1.9984494508004926,
+      "reduction": 3.9957032741617318,
+      "residual": 6.661338147750939e-16
+    },
+    {
+      "intervals": 160,
+      "h": 0.00625,
+      "error": 1.7891269021852452e-07,
+      "order": 1.9998988696277924,
+      "reduction": 3.9997196168978357,
+      "residual": 8.881784197001252e-16
+    },
+    {
+      "intervals": 320,
+      "h": 0.003125,
+      "error": 4.4729029813339594e-08,
+      "order": 1.999972349618482,
+      "reduction": 3.9999233375986876,
+      "residual": 8.881784197001252e-16
+    }
+  ],
+  "fitted_order": 1.9982809467441824,
+  "heat": {
+    "residual": 3.552713678800501e-15,
+    "max_error": 3.9944463139818254e-05,
+    "midpoint_k": 309.35941355308813,
+    "midpoint_exact_k": 309.3593736758711,
+    "base_heat_rate": 561.3281499245,
+    "tip_heat_rate": 49.85786001023844,
+    "lateral_heat_rate": 511.6004283359941,
+    "heat_balance_residual": 0.13013842173245393,
+    "exact_base_heat_rate": 561.4350874499573,
+    "exact_tip_heat_rate": 49.85835588885191,
+    "paper_base_heat_rate": 561.63,
+    "paper_tip_heat_rate": 50.14,
+    "biot": 0.0055469556243550044,
+    "m": 1732.0438794072159,
+    "closed_form_ode_residual": 8.568167686462402e-08,
+    "exact_boundary_error": 0.0,
+    "physical_checks": {
+      "above_coolant": true,
+      "temperature_decreases": true,
+      "base_heat_rate_exceeds_tip": true
+    }
+  }
+}

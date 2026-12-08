@@ -1,0 +1,222 @@
+\documentclass[final]{beamer}
+\usepackage[size=custom,width=59.4,height=84.1,scale=1]{beamerposter}
+\usepackage{graphicx,booktabs,amsmath,unicode-math,ragged2e}
+\setsansfont{Lato}[UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmathfont{Latin Modern Math}
+\usefonttheme{professionalfonts}
+\input{poster/credit.tex}
+\input{results/poster_values.tex}
+\title{Finite Difference Method: Boundary Value Problems and Heat Transfer}
+
+\definecolor{Slate}{HTML}{24323F}
+\definecolor{Accent}{HTML}{28766F}
+\definecolor{Ink}{HTML}{202B37}
+\definecolor{Muted}{HTML}{46586A}
+\definecolor{Pale}{HTML}{EAF4F1}
+\definecolor{Teal}{HTML}{116765}
+\definecolor{Rule}{HTML}{B9C9D9}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{headline}{fg=white,bg=Slate}
+\setbeamercolor{footline}{fg=white,bg=Slate}
+\setbeamersize{text margin left=0mm,text margin right=0mm}
+\setbeamertemplate{navigation symbols}{}
+\hypersetup{pdftitle={Finite Difference Method: Boundary Value Problems and Heat Transfer},
+  pdfauthor={\ProjectCredit},pdfsubject={Undergraduate scientific computing}}
+
+% Explicit PDF points (bp) keep printed sizes independent of beamerposter scale.
+\newcommand{\BodyFont}{\fontsize{23bp}{27.5bp}\selectfont}
+\newcommand{\SmallFont}{\fontsize{21bp}{25bp}\selectfont}
+\newcommand{\TableFont}{\fontsize{22bp}{25bp}\selectfont}
+\newcommand{\SectionFont}{\fontsize{41bp}{47bp}\selectfont\bfseries}
+\newcommand{\SubFont}{\fontsize{26bp}{31bp}\selectfont\bfseries}
+\newlength{\ColumnWidth}
+\setlength{\ColumnWidth}{271mm}
+\newlength{\BodyHeight}
+\setlength{\BodyHeight}{728mm}
+
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{headline}
+    \vbox to 73mm{\vfil
+      \hbox to \paperwidth{\hspace{17mm}%
+        \begin{minipage}[c]{550mm}
+          {\fontsize{24bp}{30bp}\selectfont\color{white!83!Slate}\ProjectCredit\par}
+          \vspace{2mm}
+          {\fontsize{78bp}{84bp}\selectfont\bfseries Finite Difference Method\par}
+          \vspace{2mm}
+          {\fontsize{34bp}{41bp}\selectfont Second-Order Boundary Value Solvers and Steady-State Heat Transfer\par}
+        \end{minipage}\hss}
+    \vfil}
+  \end{beamercolorbox}%
+  {\color{Accent}\hrule height 2.2mm}%
+}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{footline}
+  \vbox to 13mm{\vfil\hbox to \paperwidth{\hspace{17mm}\SmallFont\strut
+    Finite Difference Method\hfil Linear boundary value problems and steady heat transfer\hspace{17mm}}\vfil}
+  \end{beamercolorbox}%
+}
+
+\newcommand{\PosterSection}[2]{%
+  \par\noindent{\SectionFont\color{Slate}#1.\enspace#2\par}%
+  \vspace{1.6mm}{\color{Rule}\hrule height 1.1bp}\vspace{3.0mm}%
+}
+\newcommand{\Subhead}[1]{\par\noindent{\SubFont\color{Slate}#1\par}\vspace{0.6mm}}
+\newcommand{\Figure}[3]{%
+  \par\noindent\includegraphics[width=\linewidth]{figures/#2.pdf}\par\vspace{1.2mm}%
+  {\SmallFont\color{Muted}\noindent\textbf{Figure #1.} #3\par}%
+}
+\newcommand{\TableNote}[2]{%
+  \vspace{1.2mm}{\SmallFont\color{Muted}\noindent\textbf{Table #1.} #2\par}%
+}
+\newcommand{\Highlight}[2]{%
+  \par\begingroup\setlength{\fboxsep}{3mm}\noindent\colorbox{Pale}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\SubFont\color{Teal}#1\par}\vspace{0.6mm}\BodyFont #2}}\par\endgroup%
+}
+\newcommand{\StartColumn}{%
+  \BodyFont\raggedright\setlength{\parskip}{1.25mm}%
+  \setlength{\abovedisplayskip}{2.3mm}\setlength{\belowdisplayskip}{2.3mm}%
+  \setlength{\abovedisplayshortskip}{1.7mm}\setlength{\belowdisplayshortskip}{1.7mm}%
+}
+\newcommand{\SectionGap}{\par\vskip 7mm plus 1fil}
+\makeatletter
+\newcommand{\TableRows}[1]{\@@input #1 }
+\makeatother
+
+\begin{document}
+\begin{frame}[t]
+\vspace*{6mm}
+\noindent\hspace*{17mm}%
+\begin{minipage}[t][\BodyHeight][t]{\ColumnWidth}
+\StartColumn
+\PosterSection{1}{Mathematical Background}
+A boundary value problem (BVP) specifies a differential equation and values at the ends of an interval. If a closed form is unavailable, finite differences approximate its derivatives with algebraic expressions on a grid.
+
+\Subhead{Centered differences from Taylor series}
+Taylor-expand $u(x_i+h)$ and $u(x_i-h)$ at $x_i$. Subtraction cancels the even powers for $u'$, while addition cancels the odd powers for $u''$.
+\[
+\begin{aligned}
+ u'(x_i) &= \frac{u(x_{i+1})-u(x_{i-1})}{2h}
+            -\frac{h^2}{6}u^{(3)}(x_i)+O(h^4),\\[3pt]
+ u''(x_i)&= \frac{u(x_{i-1})-2u(x_i)+u(x_{i+1})}{h^2}
+            -\frac{h^2}{12}u^{(4)}(x_i)+O(h^4).
+\end{aligned}
+\]
+The three-point stencil for $u''$ has $O(h^2)$ truncation error for smooth $u$. Applications include heat transfer and structural deflection.
+
+\Figure{1}{stencil}{The stencil links three neighbors. Squares mark the prescribed ends.}
+
+\SectionGap
+\PosterSection{2}{Finite Difference Algorithm}
+\textbf{Input.} Coefficient functions $p,q$, forcing $f$, interval $[a,b]$, end values $\alpha,\beta$, and number of subintervals $N\ge2$.
+\[
+ u''+p(x)u'+q(x)u=f(x),\qquad u(a)=\alpha,\quad u(b)=\beta.
+\]
+\textbf{1. Build the grid.} Set $h=(b-a)/N$, $x_i=a+ih$, and $U_i\approx u(x_i)$ for $i=0,\ldots,N$.
+
+\textbf{2. Discretize each interior row.} Multiply by $h^2$ after substitution. Write $p_i=p(x_i)$, $q_i=q(x_i)$ and $f_i=f(x_i)$.
+\[
+ \underbrace{(1-hp_i/2)}_{a_i}U_{i-1}
+ +\underbrace{(-2+h^2q_i)}_{d_i}U_i
+ +\underbrace{(1+hp_i/2)}_{c_i}U_{i+1}=h^2 f_i.
+\]
+\textbf{3. Apply the boundary values.} Subtract $a_1\alpha$ and $c_{N-1}\beta$ from the first and last right-hand sides to form $A\mathbf U=\mathbf b$.
+\[
+ A=\begin{bmatrix}
+ d_1 & c_1 & 0 & \cdots & 0\\
+ a_2 & d_2 & c_2 & \ddots & \vdots\\
+ \vdots & \ddots & \ddots & \ddots & c_{N-2}\\
+ 0 & \cdots & 0 & a_{N-1} & d_{N-1}
+ \end{bmatrix},\quad \mathbf U=(U_1,\ldots,U_{N-1})^\top.
+\]
+\textbf{4. Solve and return all nodes.} Thomas elimination stops after forward elimination and back substitution. The output is $(x_i,U_i)$ with $U_0=\alpha$ and $U_N=\beta$. No iterative tolerance is needed.
+
+\SectionGap
+\PosterSection{3}{Benchmark Problem}
+Burden and Faires [1, Sec.~11.3, Ex.~1] use the BVP
+\[
+ u''+\frac{2}{x}u'-\frac{2}{x^2}u=\frac{\sin(\ln x)}{x^2},\quad
+ 1\le x\le2,\quad u(1)=1,\quad u(2)=2.
+\]
+\[
+ u(x)=C_1x+C_2x^{-2}-0.3\sin(\ln x)-0.1\cos(\ln x),
+\]
+The end values give $C_1\approx\BookCOne$ and $C_2\approx\BookCTwo$ [1, p.~676].
+
+\textbf{Worked row.} At $x_1=1.1$ on the mesh with $h=0.1$, the first row is
+\[
+ \WorkedA U_1+\WorkedC U_2\simeq\WorkedRhs,\qquad U_1\approx\BookFirst.
+\]
+
+\begingroup\TableFont\setlength{\tabcolsep}{12bp}\renewcommand{\arraystretch}{1.17}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$x$ & \textbf{FDM solution} & \textbf{Exact solution} & \textbf{Abs. error}\\
+\midrule
+\TableRows{results/textbook_rows.tex}
+\bottomrule
+\end{tabular*}\par\endgroup
+\TableNote{1}{Five sample nodes on the grid with $N=10$.}
+
+\vspace{2mm}
+\Figure{2}{textbook_solution}{The FDM nodes closely follow the exact curve.}
+\end{minipage}%
+\hspace{18mm}%
+\begin{minipage}[t][\BodyHeight][t]{\ColumnWidth}
+\StartColumn
+\PosterSection{4}{Accuracy and Convergence}
+Six grids give the maximum nodal error $E(h)$ and the observed order $r$ under step halving.
+\[
+ E(h)=\max_{0\le i\le N}|u(x_i)-U_i|,\qquad
+ r=\log_2\!\bigl(E(h)/E(h/2)\bigr).
+\]
+\noindent\begin{minipage}[c]{155mm}
+\includegraphics[width=\linewidth]{figures/convergence.pdf}
+\end{minipage}\hfill%
+\begin{minipage}[c]{109mm}
+\begingroup\fontsize{20.5bp}{25bp}\selectfont\setlength{\tabcolsep}{2bp}\renewcommand{\arraystretch}{1.07}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$N$ & $10^3h$ & $E(h)$ & $r$\\
+\midrule
+\TableRows{results/convergence_rows.tex}
+\bottomrule
+\end{tabular*}\par\endgroup
+\end{minipage}\par
+{\SmallFont\color{Muted}\textbf{Figure 3.} The measured slope ($\FitOrder$) nearly equals the dashed slope of two.\par}
+\TableNote{2}{Each order uses the preceding, coarser grid. Step sizes are in $10^{-3}$.}
+
+\Highlight{Halving $h$ cut the error by about $\FinestReduction\times$}{The finest pair gives $r=\FinestOrder$, close to second order.}
+
+\SectionGap
+\PosterSection{5}{Heat Transfer Application}
+\Subhead{Cooling through a copper microchannel wall}
+In a microchannel heat sink for electronics [2], a copper wall conducts heat along its height and loses heat to coolant on both faces.
+
+\Figure{4}{copper_wall}{The base and tip of the wall are held at published interface temperatures.}
+
+\textbf{Steady model.} Use $\theta=T-T_f$, conductivity $k$, convection coefficient $h_c$ and wall thickness $\delta$.
+\[
+ \theta''-m^2\theta=0,\qquad  m^2=\frac{2h_c}{k\delta},\qquad
+ T(0)=T_b,\quad T(L)=T_t. 
+\]
+\textbf{Published inputs [2].} $L=\HeatLength\,\mu\mathrm m$, $\delta=\HeatThickness\,\mu\mathrm m$, $k=\HeatConductivity\,\mathrm{W/(m\,K)}$, $h_c=\HeatH\,\mathrm{W/(m^2\,K)}$, $T_f=\HeatCoolant\,\mathrm K$, $T_b=\HeatBase\,\mathrm K$, and $T_t=\HeatTip\,\mathrm K$.
+
+\textbf{Adaptation.} Prescribe the paper's base, tip and coolant temperatures to isolate the wall from the coupled base and cover. Use $p=f=0$, $q=-m^2$ and $N=\HeatIntervals$ ($h=\HeatStep\,\mu\mathrm m$).
+
+\Figure{5}{wall_temperature}{Temperature decreases from base to tip while remaining above the coolant temperature.}
+The midpoint is $\HeatMidpoint\,\mathrm K$. The maximum nodal error against [2, Eq.~(15)] is $\HeatError\,\mathrm K$. Axial heat rates drop from $\HeatBaseRate$ to $\HeatTipRate\,\mathrm{W/m}$ of channel depth as the coolant takes up heat. The paper's analytical values are $\PaperBaseRate$ and $\PaperTipRate\,\mathrm{W/m}$.
+
+\SectionGap
+\PosterSection{6}{Limitations}
+Smaller $h$ often lowers truncation error but increases work. Global error also depends on stability and boundary treatment. Roundoff can dominate on very fine grids. Finite elements can fit irregular domains.
+
+\SectionGap
+\PosterSection{7}{Conclusions and References}
+Centered differences turn the BVP into a tridiagonal system. For [1], the fitted order is $\FitOrder$ and the maximum error falls from $\BookWorstCoarse$ to $\BookWorstFine$. The wall solution agrees with the analytical profile and predicts cooling along the wall.
+
+\vspace{1mm}
+\input{poster/references.tex}
+\end{minipage}
+\end{frame}
+\end{document}
